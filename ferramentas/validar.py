@@ -59,7 +59,8 @@ def conferir(arquivo: Path) -> tuple[dict, list[str]]:
         erros.append('nenhum artigo marcado com <a id="art-N"></a>')
     erros += [f"artigo repetido: {i}" for i in sorted({i for i in ids if ids.count(i) > 1})]
     numeros = sorted({int(re.match(r"art-(\d+)", i)[1]) for i in ids})
-    erros += [f"falta o artigo {n}" for n in range(1, (numeros or [0])[-1]) if n not in numeros]
+    ausentes = [int(n) for n in ficha.get("artigos_ausentes") or []]  # números que a própria norma pulou
+    erros += [f"falta o artigo {n}" for n in range(1, (numeros or [0])[-1]) if n not in numeros + ausentes]
     return ficha, erros
 
 
@@ -67,7 +68,9 @@ def main() -> int:
     so_conferir = "--conferir" in sys.argv
     falhas, indice = [], []
     for pasta, titulo in PASTAS.items():
-        arquivos = [a for a in sorted((RAIZ / pasta).glob("*.md")) if a.name != "README.md"]
+        arquivos = [a for a in (RAIZ / pasta).glob("*.md") if a.name != "README.md"]
+        arquivos.sort(key=lambda a: [int(p) if p.isdigit() else p for p in re.split(r"(\d+)", a.stem)])
+        arquivos.sort(key=lambda a: a.stem[-4:])
         if not arquivos:
             continue
         indice += [f"### {titulo}", "", "| Norma | Assunto | Situação | Aplica | Conferida em |", "|---|---|---|---|---|"]
