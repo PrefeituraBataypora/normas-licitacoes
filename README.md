@@ -1,6 +1,7 @@
 # Normas de licitações e compras públicas
 
-Textos da Lei 14.133/2021 e das normas que a complementam, em Markdown, para consulta, comparação entre
+Textos da Lei 14.133/2021 e das normas que a complementam, inclusive as do Tribunal de Contas do Estado
+(TCE-MS), em Markdown, para consulta, comparação entre
 versões e uso por ferramentas de conferência de ETP e TR.
 
 > **Não substitui a publicação oficial.** Em caso de diferença, vale o Diário Oficial. Norma com conferência
@@ -17,6 +18,18 @@ versões e uso por ferramentas de conferência de ETP e TR.
 | [Lei 14.133/2021](federal/lei-14133-2021.md) | licitações, contratos, planejamento, ETP, TR | alterada | `sempre` | **pendente** |
 | [IN SEGES 58/2022](federal/in-seges-58-2022.md) | ETP | vigente | `recurso_federal` | **pendente** |
 | [IN SEGES/ME 81/2022](federal/in-seges-me-81-2022.md) | TR | vigente | `recurso_federal` | **pendente** |
+
+### Estaduais (TCE-MS)
+
+| Norma | Assunto | Situação | Aplica | Conferida em |
+|---|---|---|---|---|
+| [Resolução TCE-MS 88/2018](estadual/res-tce-ms-88-2018.md) | remessa ao TCE-MS, controle prévio | alterada | `referencia` | **pendente** |
+| [Regimento Interno do TCE-MS (Resolução 98/2018)](estadual/res-tce-ms-98-2018.md) | controle prévio de editais | alterada | `sempre` | **pendente** |
+| [OTJ TCE-MS 1/2021](estadual/otj-tce-ms-1-2021.md) | habilitação, editais | vigente | `sempre` | **pendente** |
+| [Resolução TCE-MS 225/2024](estadual/res-tce-ms-225-2024.md) | e-Sfinge, remessa ao TCE-MS | alterada | `sempre` | **pendente** |
+| [OTJ TCE-MS 3/2026](estadual/otj-tce-ms-3-2026.md) | obras rodoviárias | vigente | `sempre` | **pendente** |
+| [OTJ TCE-MS 7/2026](estadual/otj-tce-ms-7-2026.md) | eventos festivos, inexigibilidade | vigente | `sempre` | **pendente** |
+| [Manual do e-Sfinge (TCE-MS)](estadual/manual-e-sfinge.md) | e-Sfinge, ETP, TR, remessa ao TCE-MS | vigente | `sempre` | **pendente** |
 
 ### Municipais (Batayporã)
 
@@ -52,11 +65,12 @@ versões e uso por ferramentas de conferência de ETP e TR.
 
 ## Como citar um artigo
 
-Cada artigo tem um endereço fixo: `federal/lei-14133-2021.md#art-18`, `#art-44-a`.
+Cada artigo tem um endereço fixo: `federal/lei-14133-2021.md#art-18`, `#art-44-a`. No manual do e-Sfinge, a marca é o
+assunto ou a regra: `estadual/manual-e-sfinge.md#con268`.
 
 ## Norma nova
 
-1. Criar `federal/<tipo>-<número>-<ano>.md` ou `municipal/<tipo>-<número>-<ano>.md` com a ficha:
+1. Criar `<tipo>-<número>-<ano>.md` em `federal/`, `estadual/` ou `municipal/`, com a ficha:
 
    ```yaml
    ---
@@ -74,6 +88,7 @@ Cada artigo tem um endereço fixo: `federal/lei-14133-2021.md#art-18`, `#art-44-
 
    `situacao` pode ser `vigente`, `alterada` (vigente, com mudanças incluídas no texto ou avisadas no artigo) ou
    `revogada`. Se a própria norma pulou um número de artigo, informe `artigos_ausentes: [29]`.
+   Se o arquivo tem só uma parte da norma, diga qual em `trecho`.
 
 2. Colar o texto, com uma marca antes de cada artigo:
 
@@ -101,6 +116,15 @@ pip install lxml==6.2.1 && python3 ferramentas/importar.py
 A Lei 14.133/2021 vem do texto atualizado da Câmara dos Deputados; as instruções normativas, do Compras.gov.br;
 os decretos municipais, do portal Legislação Municipal.
 O `git diff` mostra o que mudou.
+
+Os atos do TCE-MS vêm da busca do site do Tribunal, sem biblioteca extra:
+
+```bash
+python3 ferramentas/importar_tce.py
+```
+
+O mesmo comando avisa quando um trecho de [estadual/manual-e-sfinge.md](estadual/manual-e-sfinge.md) deixa de existir no
+manual publicado. Esse arquivo é atualizado à mão; convém conferir a cada exercício.
 
 ## Revisão e versões
 

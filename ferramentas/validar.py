@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
-PASTAS = {"federal": "Federais", "municipal": "Municipais (Batayporã)"}
+PASTAS = {"federal": "Federais", "estadual": "Estaduais (TCE-MS)", "municipal": "Municipais (Batayporã)"}
 OBRIGATORIOS = ("norma", "ementa", "assunto", "situacao", "aplica", "fonte", "importada_em", "conferida_em", "conferida_por")
 SITUACOES = ("vigente", "alterada", "revogada")
 APLICA = ("sempre", "recurso_federal", "registro_de_precos", "referencia")
@@ -54,10 +54,13 @@ def conferir(arquivo: Path) -> tuple[dict, list[str]]:
                 erros.append(f"{c} deve ser AAAA-MM-DD")
     if bool(ficha.get("conferida_em")) != bool(ficha.get("conferida_por")):
         erros.append("preencha conferida_em e conferida_por juntos")
-    ids = re.findall(r'<a id="(art-[^"]+)">', texto)
+    ids = re.findall(r'<a id="([^"]+)">', texto)
     if not ids:
         erros.append('nenhum artigo marcado com <a id="art-N"></a>')
     erros += [f"artigo repetido: {i}" for i in sorted({i for i in ids if ids.count(i) > 1})]
+    if ficha.get("trecho"):  # só parte da norma: a sequência não começa em 1 e pode haver outras marcas
+        return ficha, erros
+    erros += [f"marca fora do padrão art-N: {i}" for i in ids if not re.match(r"art-\d+", i)]
     numeros = sorted({int(re.match(r"art-(\d+)", i)[1]) for i in ids})
     ausentes = [int(n) for n in ficha.get("artigos_ausentes") or []]  # números que a própria norma pulou
     erros += [f"falta o artigo {n}" for n in range(1, (numeros or [0])[-1]) if n not in numeros + ausentes]
